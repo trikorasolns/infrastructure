@@ -1,0 +1,67 @@
+= Logicaldoc on Kubernetes
+:author:    Antonio C.
+:email:     <ac (at) trikorasolutions (dot) com>
+:revdate:   {{docdate}}
+:toc:       left
+:toc-title: Table of Contents
+:icons:     font
+:source-highlighter: highlight.js
+
+== Introduction
+
+[.lead]
+Logicaldoc on a Kubernetes cluster.
+
+This document describes ths Logicaldoc deployment and maintenance tasks on a 
+ Kubernetes cluster.
+
+
+== Installation Guide
+
+=== Namespace
+
+[.lead]
+Create the namespace.
+
+[source,bash]
+----
+ansible-playbook kubernetes/ansible/create-namespace-playbook.yaml \
+  -e @logicaldoc/k8s/ansible/defaults/main.yaml
+----
+
+=== MariaDB
+
+[.lead]
+Install MariaDB using the Helm Chart.
+
+[source,bash]
+----
+ansible-playbook mariadb/k8s/helm/ansible/mariadb-install-playbook.yaml \
+  -e @logicaldoc/k8s/ansible/defaults/main.yaml \
+  -e @kubernetes/storage/ceph/ansible/defaults/main.yaml \
+  -e @_local_config/network.yaml \
+  -e db_password=${DB_PASSWORD}
+----
+
+[WARNING]
+====
+Check the storage class to be used.
+
+=== Logicaldoc
+
+[.lead]
+Deploy the Logicaldoc container.
+
+[source,bash]
+----
+ansible-playbook logicaldoc/k8s/ansible/logicaldoc-install-playbook.yaml \
+  -e @logicaldoc/k8s/ansible/defaults/main.yaml \
+  -e @kubernetes/storage/ceph/ansible/defaults/main.yaml \
+  -e @_local_config/network.yaml \
+  -e db_password=${DB_PASSWORD}
+----
+
+Deploy the PostgreSQL Database.
+
+
+docker.io/dolibarr/dolibarr:22
