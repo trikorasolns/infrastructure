@@ -1,0 +1,107 @@
+# Deployment-Specific Rules
+
+## General Guidelines
+- Always define resource requests and limits (CPU/Memory)
+- Implement health checks for all containers/pods
+- Use separate configurations per environment (dev, staging, prod)
+- Follow GitOps principles where possible
+- Document rollback procedures for every deployment
+
+## Podman Deployment Rules
+
+### Container Configuration
+- Use `podman-compose` for multi-container apps
+- Configure health checks: Test endpoint, Interval (30s+), Timeout (10s), Retries (3)
+- Use named volumes for persistent data
+- Set resource limits (memory: 512Mi-2Gi, CPU: 0.5-2 cores)
+- Run as non-root user when possible
+
+### Network & Security
+- Use internal networks for inter-container communication
+- Map only necessary ports to host
+- Implement read-only filesystems where feasible
+- Enable seccomp and AppArmor profiles
+
+## Kubernetes Deployment Rules
+
+### Manifest Best Practices
+- Use Helm charts for all K8s deployments (avoid raw manifests)
+- Structure: `charts/{app-name}/` with templates/, values.yaml, Chart.yaml
+- Use `values-{env}.yaml` files for environment overrides
+- Implement ConfigMaps for non-sensitive config
+- Use Secrets or external secret managers (Vault, AWS Secrets Manager) for sensitive data
+
+### Resource Management
+- Configure Horizontal Pod Autoscaler (HPA) for variable workloads
+- Set liveness and readiness probes for all containers
+- Use PodDisruptionBudgets for high availability
+
+## OpenShift Deployment Rules
+
+### Namespace Strategy
+- Dedicated namespace per environment and app tier
+- Apply ResourceQuotas to prevent resource exhaustion
+- Implement NetworkPolicies for network segmentation
+- Use ServiceAccounts with minimal RBAC permissions
+
+### Operator Patterns
+- Prefer Operators for complex stateful applications
+- Follow OLM (Operator Lifecycle Manager) standards
+- Use Custom Resources (CRDs) for configuration
+- Enable event logging and monitoring via OpenShift Console
+
+## Helm Chart Structure
+charts/{app-name}/
+├── Chart.yaml              # Metadata and version
+├── values.yaml             # Default values
+├── values-{env}.yaml       # Environment overrides
+├── templates/
+│   ├── _helpers.tpl        # Template helpers
+│   ├── deployment.yaml     # Main deployment
+│   ├── service.yaml        # Service definition
+│   └── hpa.yaml            # Autoscaler config
+└── charts/                 # Chart dependencies
+
+### Directory Layout Example:
+apps/{app-name}/
+├── podman/dev/, staging/, prod/
+└── kubernetes/charts/{app-name}/values-dev.yaml, values-prod.yaml
+
+## Deployment Workflow Checklist
+
+### Pre-Deployment Requirements
+- [ ] All unit tests pass locally
+- [ ] Playbook runs successfully in staging environment
+- [ ] Resource limits validated
+- [ ] Health checks configured and tested
+- [ ] Rollback plan documented
+- [ ] Monitoring/alerting configured
+
+### Recommended Commands:
+helm upgrade --install {release} ./charts/{app-name} \
+  --values values-{env}.yaml --dry-run
+
+helm upgrade --install {release} ./charts/{app-name} \
+  --values values-prod.yaml
+
+helm rollback {release} {revision_number} # if needed
+
+## Security & Monitoring
+
+### Container Security
+- Scan images before deployment (Trivy, Snyk)
+- Use signed images (cosign/Docker Content Trust)
+- Default deny network policies
+- Never hardcode secrets in manifests
+
+### Required Labels:
+labels:
+  app.kubernetes.io/name: {app-name}
+  monitoring: enabled
+
+- Expose `/metrics` endpoint for Prometheus
+- Configure alerts for error rates, latency, resource usage
+- Set up dashboarding (Grafana/Kibana)
+
+---
+*Always cite documentation when explaining deployment concepts.*

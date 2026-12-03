@@ -1,0 +1,96 @@
+# Coding Standards and Naming Conventions
+
+## File Naming Patterns
+
+### Playbook Files
+- Must use `pb` prefix for all playbook files
+- Use numeric ordering: `1-`, `2-`, etc.
+- Descriptive names: `1-install.yml`, `2-config.yml`, `3-start.yml`
+- Test files: `pb-*test.yml` or `*-test.yml`
+
+### Example Naming Structure
+`
+playbooks/
+  +-- pb-01-install.yml      # Installation tasks
+  +-- pb-02-config.yml       # Configuration tasks
+  +-- pb-03-start.yml        # Startup tasks
+  +-- pb-deploy-test.yml     # Test file
+`
+
+## Role Structure Guidelines
+
+Each Ansible role should follow this structure:
+`
+roles/{role-name}/
++-- tasks/
+|   +-- main.yml             # Default task execution
+|   +-- {component}.yml      # Component-specific tasks
++-- handlers/
+|   +-- main.yml             # Handler definitions
++-- templates/
+|   +-- *.j2                 # Jinja2 templates
++-- defaults/
+|   +-- main.yml             # Default variable values
++-- vars/
+|   +-- main.yml             # Variable definitions
++-- files/                   # Static files to copy
+`
+
+## Variable Naming Conventions
+
+### General Rules
+- Use `snake_case` for all variables: `app_name`, `port_number`
+- Avoid abbreviations in variable names
+- Group related variables with prefixes: `db_`, `cache_`, `
+etwork_`
+- Use meaningful names: `deployment_timeout` instead of `dt`
+
+### Variable Examples
+```yaml
+# Good naming
+app_name: "my-application"
+app_port: 8080
+db_connection_string: "{{ db_host }}:{{ db_port }}"
+
+# Avoid this
+n: "app"
+p: 8080
+dsn: "..."
+```
+
+## Jinja2 Template Best Practices
+
+- Always use triple braces for complex expressions: `{{{{ ... }}}}`
+- Use filters appropriately: `| default`, `| quote`, `| upper`
+- Validate template rendering with tests
+- Keep templates focused on presentation logic only
+
+## YAML Formatting Rules
+
+- Use 2-space indentation consistently
+- Quote strings that might be misinterpreted: `"yes"`, `"no"`, `"123"
+- Avoid inline comments after values when possible
+- Use `---` at the start of YAML files
+- Separate sections with blank lines for readability
+
+## Common Patterns
+
+### Play Structure Example
+```yaml
+---
+- name: Install {{ app_name }} application
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/{{ app_name }}
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+---
+```
+
+
+
+*Always cite documentation when explaining coding standards.*

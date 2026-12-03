@@ -1,0 +1,83 @@
+# Security Best Practices
+
+## Ansible Security
+
+### Key Management
+- Use Ansible Vault for sensitive data: `ansible-vault encrypt <file>`
+- Never commit secrets to version control
+- Rotate encryption keys regularly
+- Use separate vault files per environment (dev/staging/prod)
+
+### Credential Handling
+- Use SSH keys instead of passwords
+- Implement role-based access control (RBAC)
+- Validate credentials before use
+- Use `ansible.builtin.assert` for credential validation
+
+### Template Security
+- Sanitize all Jinja2 templates
+- Escape user input in templates
+- Validate template variables
+- Use strict mode for Jinja2: `|safe` only when necessary
+
+## Kubernetes/OpenShift Security
+
+### Pod Security Standards
+- Use restricted or baseline pod security policies
+- Implement network policies for pod isolation
+- Enable runtime security scanning
+- Use image signatures
+- Use restricted or baseline pod security policies
+- Implement network policies for pod isolation
+- Enable runtime security scanning
+- Use image signatures and vulnerability scanning
+
+### RBAC Configuration
+- Follow principle of least privilege
+- Review and audit RBAC roles regularly
+- Use
+- Follow principle of least privilege
+- Review and audit RBAC roles regularly
+- Use service accounts with minimal permissions
+- Implement secret management (e.g., Kubernetes Secrets, Vault)
+
+## Helm Security
+
+### Chart Best Practices
+- Sign Helm charts with Cosign or similar tools
+- Use --verify flag during installation
+- Scan images for vulnerabilities before deployment
+- Keep dependency versions up to date
+
+### Values File Security
+- Store sensitive values in separate vault files
+- Use --set-file for secrets (not inline)
+- Implement
+- Store sensitive values in separate vault files
+- Use `--set-file` for secrets (not inline)
+- Implement variable validation and type checking
+
+## Common Vulnerability Mitigation
+
+### Container Security
+- Use minimal base images
+- Scan
+- Use minimal base images
+- Scan images for vulnerabilities before deployment
+- Implement runtime security monitoring
+- Regularly update container runtimes
+
+## Compliance
+- Follow organizational security policies
+- Document all security controls
+- Regular security audits and penetration testing
+- Maintain compliance with industry standards (PCI-DSS, HIPAA, etc.)
+
+## Monitoring and Logging
+- Enable audit logging for all deployments
+- Monitor for unauthorized changes
+- Implement alerting for security events
+- Regular log review and analysis
+
+
+Always cite documentation when explaining security concepts.
