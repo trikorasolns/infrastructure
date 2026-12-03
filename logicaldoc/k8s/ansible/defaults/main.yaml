@@ -1,0 +1,16 @@
+app_name: logicaldoc
+app_namespace: logicaldoc
+app_version: "22"
+
+# Database
+mariadb_version: 11.8
+db_name: logicaldoc
+db_user: logicaldoc
+
+resources:
+  limits:
+    cpu: "2000m"
+    memory: "4Gi"
+  requests:
+    cpu: "500m"
+    memory: "500Mi"

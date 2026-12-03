@@ -1,0 +1,20 @@
+= Logicaldoc Application
+:author:    Antonio C.
+:email:     <ac (at) trikorasolutions (dot) com>
+:Revision:  1
+:toc:       left
+:toc-title: Table of Contents
+:icons: font
+:source-highlighter: highlight.js
+
+== Introduction
+
+[.lead]
+Logicaldoc deployment and administration.
+
+== Systems
+
+This project is available for Kubernetes and Podman. Follow the links to match
+ the platform.
+
+* link:kubernetes/README.adoc[Kubernetes]

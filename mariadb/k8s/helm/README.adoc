@@ -23,7 +23,7 @@ Template the helm file.
 
 [source,bash]
 ----
-jinja2 --format=yaml -DDB_PASSWORD=${DB_PASSWORD} -DAPP_NAME=${APP_NAME} pgsql/k8s/helm/helm-pgsql-values.yaml.j2 > /tmp/helm-pgsql-values.yaml
+jinja2 --format=yaml -DDB_PASSWORD=${DB_PASSWORD} -DAPP_NAME=${APP_NAME} mariadb/k8s/helm/helm-mariadb-values.yaml.j2 > /tmp/helm-mariadb-values.yaml
 ----
 
 [source,bash]

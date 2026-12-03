@@ -1,4 +1,4 @@
-= PostgreSQL on Kubernetes
+= Deploy PostgreSQL on Kubernetes
 :author:    Antonio C.
 :email:     <ac (at) trikorasolutions (dot) com>
 :revdate:   {{docdate}}
@@ -10,13 +10,23 @@
 == Introduction
 
 [.lead]
-Miscelanous documentation on PostgreSQL deployed on Kubernetes.
+This document describes useful operations of PostgeSQL deployed on a kubernetes cluster.
 
-== Connect to the database
+== Miscelanous
 
-To connect to the database 
+
+=== Connect to a database
+
+Forward the 5432 port to a local port.
 
 [source,bash]
 ----
-kubectl port-forward -n apache-superset --address 0.0.0.0 service/postgresql 15432:5432
+kubectl port-forward -n <an application> --address 0.0.0.0 service/postgresql 15432:5432
+----
+
+Open a JDBC connection using an SQL client on the local port 15432.
+
+[source,]
+----
+jdbc:postgresql://localhost:15432/<database>
 ----
