@@ -1,0 +1,19 @@
+= Mayan EDMS Application
+:author:    Antonio C.
+:email:     <ac (at) trikorasolutions (dot) com>
+:Revision:  1
+:toc:       left
+:toc-title: Table of Contents
+:icons: font
+:source-highlighter: highlight.js
+
+== Introduction
+
+[.lead]
+Mayan EDMS deployment and administration.
+
+== Systems
+
+This project is available for the following platforms:
+
+* link:k8s/README.adoc[Kubernetes]
